@@ -9,19 +9,22 @@ git status
 
 read -r -p "Testi? (y/n): " option
 
-if [[ $1 ]];then
-	git add .
-	git commit -m "$1"
-	git push
-else
+
 	case $option in
-		[Yy]*) 
-			read -r -p "commit zinute: " commit_message
-			git add .
-			git commit -m "$commit_message"
-			git push
+		[Yy]*)
+			if [[ $1 ]];then
+        			git add .
+        			git commit -m "$1"
+        			git push
+			else	
+				read -r -p "commit zinute: " commit_message
+				git add .
+				git commit -m "$commit_message"
+				git push
+				
+			fi
 			;;
 		[Nn]*) exit 1;;
 	esac
-fi
+
 
