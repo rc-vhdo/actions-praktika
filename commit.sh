@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-if [[ ! $# -eq 1 ]]; then
+if [[ ! $# -gt 1 ]]; then
 	echo "naudojimas: $0 <'commit zinute'>"
 	exit 2
 fi
@@ -17,9 +17,9 @@ else
 	case $option in
 		[Yy]*) 
 			read -r -p "commit zinute: " commit_message
-#			git add .
-#			git commit -m "$commit_message"
-#			git push
+			git add .
+			git commit -m "$commit_message"
+			git push
 			;;
 		[Nn]*) exit 1;;
 	esac
