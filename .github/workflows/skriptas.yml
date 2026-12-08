@@ -3,7 +3,7 @@ on: push
 
 jobs:
   task1:
-    run-on: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@6
       - run: ./failai/uzduotys/task1.sh
