@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-if [[ ! $# -gt 1 ]]; then
-	echo "naudojimas: $0 <'commit zinute'>"
+if [[  $# -gt 1 ]]; then
+	echo "naudojimas: $0 '<commit zinute>'"
 	exit 2
 fi
 
