@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 
+
+# patikrinu ar commit zinute yra skliausteliuose, t.y. ar yra tik vienas argumentas.
 if [[  $# -gt 1 ]]; then
-	echo "naudojimas: $0 '<commit zinute>'"
+	echo "naudojimas: $0 '<commit zinute>'" >&2
 	exit 2
 fi
 
