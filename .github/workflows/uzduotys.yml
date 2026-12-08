@@ -2,7 +2,15 @@ name: uzduotys
 on: push
 
 jobs:
-  darbas:
+  task1:
     runs-on: ubuntu-latest
     steps:
       - run: echo "task 1"
+  task2:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Task2": exit 1
+  task3:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Task3"
