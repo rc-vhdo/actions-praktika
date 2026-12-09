@@ -9,7 +9,7 @@ jobs:
         uses: actions/checkout@v6
       - name: Patikrinti prekiu skripta
         run: ./prekes/prekes-testas.sh
-        working-directory: failai
+        working-directory: failai/prekes/
       - name: Patikrinti vaisiu skripta
         run: ./vaisiai/vaisiai-testas.sh
-        working-directory: failai
+        working-directory: failai/vaisiai/
