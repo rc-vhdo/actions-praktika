@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-S=./failo-patikra.sh
+S=./failai/failo-patikra.sh
 PASS=0
 FAIL=0
 
