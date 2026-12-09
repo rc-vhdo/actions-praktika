@@ -8,5 +8,5 @@ jobs:
       - name: parsisiusti repozitorija
         uses: actions/checkout@v6
       - name: patikrinti ar egzistuoja failas
-        run: ./failo-patikra-testas.sh
-        working-directory: failai
+        run: ./failai/failo-patikra-testas.sh
+        working-directory: .
