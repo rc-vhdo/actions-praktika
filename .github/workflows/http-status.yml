@@ -9,4 +9,4 @@ jobs:
         uses: actions/checkout@v6
       - name: leidziam testa
         run: ./http-status-testas.sh
-        working-directore: failai
+        working-directory: failai
