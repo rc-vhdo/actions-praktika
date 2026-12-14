@@ -16,7 +16,7 @@ fi
 
 ./http-status.sh 500 2>/dev/null || KODAS=$?
 
-if  [[ $KODAS -ne 1 ]]; then
+if  [[ $KODAS -eq 1 ]]; then
 	echo "500 patikra pavyko: $?"
 	(( PAVYKO++ ))
 else
