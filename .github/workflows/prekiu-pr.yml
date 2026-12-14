@@ -4,7 +4,7 @@ on: push
 jobs:
   testas:
     runs-on: ubuntu-latest
-    - uses: actions/checkout@v6
-    - name: paleisti prekiu testa
-      run: ./prekes-testas.sh
-      working-directory: failai/prekes
+      - uses: actions/checkout@v6
+      - name: paleisti prekiu testa
+        run: ./prekes-testas.sh
+        working-directory: failai/prekes
