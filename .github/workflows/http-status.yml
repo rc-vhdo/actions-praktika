@@ -5,6 +5,8 @@ jobs:
   testas:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - name: uzdkrauna repo 
+        uses: actions/checkout@v6
+      - name: leidziam testa
         runs: ./http-status-testas.sh
         working-directore: failai
