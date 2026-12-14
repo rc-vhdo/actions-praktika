@@ -4,6 +4,7 @@ on: push
 jobs:
   testas:
     runs-on: ubuntu-latest
+        name: patikrinti
       - uses: actions/checkout@v6
         name: paleisti prekiu testa
         run: ./prekes-testas.sh
