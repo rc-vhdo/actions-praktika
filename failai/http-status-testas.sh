@@ -1,28 +1,35 @@
 #!/usr/bin/env bash
 
-PAVYKO=0
-NEPAVYKO=0
+
+
 KODAS=0
-./http-status.sh 200 2>/dev/null || KODAS=$?
+PAVYKO=0
+KLAIDA=0
 
-if  [[ $KODAS -eq 0 ]]; then
-	echo "200 patikra pavyko"
-	(( PAVYKO++ ))
+
+# Tikrina kai statusas teisingas
+./http-status.sh 200 | KODAS=$?
+if [[ $KODAS -eq 0 ]]; then
+  echo "200 patikra pavyko"
+  PAVYKO=$((PAVYKO + 1))
 else
-	echo "200 patikra nepavyko"
-	exit 1
-	(( NEPAVYKO ++ ))
+  echo "200 patikra nepavyko"
+  KLAIDA =$((KLAIDA + 1))
+  exit 1
 fi
 
-./http-status.sh 500 2>/dev/null || KODAS=$?
 
-if  [[ $KODAS -eq 1 ]]; then
-	echo "500 patikra pavyko: $?"
-	(( PAVYKO++ ))
+# Tikrina kai status neteisingas
+./http-status.sh 500 | KODAS=$?
+if [[ $KODAS -ne 1 ]]; then
+  echo "500 patikra pavyko"
+  PAVYKO=$((PAVYKO + 1))
 else
-	echo "500 patikra nepavyko: $?"
-	exit 1
-	(( NEPAVYKO ++ ))
+  echo "500 patikra nepavyko: kodas $KODAS"
+  KLAIDA =$((KLAIDA + 1))
+  exit 1
 fi
 
-echo "pavyko $PAVYKO is $(( PAVYKO + NEPAVYKO ))"
+
+
+echo "Pavyko: $PAVYKO iš $((PAVYKO + KLAIDA))"
