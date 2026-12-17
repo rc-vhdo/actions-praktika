@@ -8,5 +8,5 @@ jobs:
       - name: patikros
         run: |
           pwd
-          s -la
+          ls -la
           echo "patikros baigtos"
