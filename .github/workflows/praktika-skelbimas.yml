@@ -1,0 +1,11 @@
+name: Patikra
+on: push
+
+jobs:
+  patikra:
+    runs-on: ubuntu-latest
+    steps:
+      - name: patikros
+        run: pwd
+        run: ls -la
+        run: echo "patikros baigtos"
